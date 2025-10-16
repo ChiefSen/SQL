@@ -1,0 +1,43 @@
+select * from gcds_students_october
+order by NameLast desc;
+
+select NameFirst, NameLast from gcds_students_october
+where Advisor = "Donnalley, Jennifer";
+
+select class, NameFirst, NameLast from gcds_students_october
+where class = '9' or class = '10' or class = '11' or class = '12';
+
+select Sex, count(*) as all_students
+from gcds_students_october
+group by Sex;
+
+select count(Class) as all_students
+from gcds_students_october
+where Class = '9' or Class = '12'
+group by Class;
+
+select NameFirst, count(*) as frequency
+from gcds_students_october
+group by NameFirst
+order by frequency asc
+limit 10;
+
+select NameLast
+from gcds_students_october
+GROUP BY NameLast
+having count (NameLast) > 1;
+
+select * from gcds_students_october 
+where class = '12'
+order by NameFirst, class;
+
+SELECT Advisor, count(StudentID) all_students
+from gcds_students_october
+group by Advisor
+having count (StudentID) > 10;
+
+SELECT city, count(studentID) as enroll_count
+from gcds_students_october
+group by city
+order by enroll_count desc
+limit 5;
