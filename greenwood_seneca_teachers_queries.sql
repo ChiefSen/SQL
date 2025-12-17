@@ -40,8 +40,8 @@ where student_set.student_id = enroll_set.student_id and enroll_set.course_id = 
 group by student_set.first_name, student_set.last_name;
 
 select teacher_set.first_name, teacher_set.last_name, courses_set.course_name, count(courses_set.max_students) as student_amount
-from teacher_set, courses_set
-where teacher_set.teacher_id = courses_set.teacher_id
+from teacher_set, courses_set, enroll_set, student_set
+where teacher_set.teacher_id = courses_set.teacher_id and courses_set.course_id = enroll_set.course_id and enroll_set.student_id = student_set.student_id
 group by teacher_set.first_name, teacher_set.last_name, courses_set.course_name
 limit 1;
 
